@@ -1453,7 +1453,7 @@
   },
   "extensionDependencies": [],
   "dependencies": {
-    "ts-pattern": "^5.9.0",
+    "ts-pattern": "^5.9.2",
     "vscode-languageclient": "^9.0.1",
     "which": "^7.0.0"
   },
