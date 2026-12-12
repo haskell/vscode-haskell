@@ -188,7 +188,7 @@
         "haskell.promptBeforeDownloads": {
           "scope": "machine",
           "type": "boolean",
-          "default": "true",
+          "default": true,
           "markdownDescription": "Prompt before performing any downloads."
         },
         "haskell.manageHLS": {
