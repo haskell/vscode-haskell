@@ -1,5 +1,14 @@
 # Changelog for vscode-haskell
 
+## 2.8.4
+
+- Make promptBeforeDownloads default a boolean
+  ([#1423](https://github.com/haskell/vscode-haskell/pull/1423))  by @SHZunknown11
+- Bump devDependencies
+  ([#1405](https://github.com/haskell/vscode-haskell/pull/1405))  by @fendor
+- Prepare release 2.8.4
+  ([#1424](https://github.com/haskell/vscode-haskell/pull/1424))  by @fendor
+
 ## 2.8.3
 
 - Prepare release 2.8.3 ([#1396](https://github.com/haskell/vscode-haskell/pull/1396)) by @fendor
