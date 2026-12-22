@@ -2,7 +2,7 @@
   "name": "haskell",
   "displayName": "Haskell",
   "description": "Haskell language support powered by the Haskell Language Server",
-  "version": "2.8.3",
+  "version": "2.8.4",
   "license": "MIT",
   "publisher": "haskell",
   "engines": {
@@ -236,7 +236,7 @@
             "Prefer a multiple component session, if the build tool supports it. At the moment, only `cabal` supports multiple components session loading. If the `cabal` version does not support loading multiple components at once, we gracefully fall back to \"singleComponent\" mode.",
             "You can force single component session loading if you encountered any issues."
           ],
-          "deprecationMessage": "Prefer `haskell.componentsLoading` in HLS 2.15.0.0 or newer. This option will keep working with HLS 2.15.0.0."
+          "deprecationMessage": "Prefer `haskell.componentsLoading` in HLS 2.15.0.0 or newer. This option will keep working with HLS 2.15.0.0 and 2.16.0.0."
         },
         "haskell.componentsLoading": {
           "scope": "resource",
@@ -251,7 +251,7 @@
           "enumDescriptions": [
             "Load only the component required to load the file you open in the editor. Might fail if you open components that require a currently unloaded component.",
             "Load components on demand that are required to load the files open in your editor.",
-            "Load the whole project at once. Experimental and might contain more bugs"
+            "Load the whole project at once. Experimental and might have bugs."
           ]
         },
         "haskell.linkDocTo": {
@@ -349,6 +349,18 @@
         "haskell.plugin.cabal.symbolsOn": {
           "default": true,
           "description": "Enables cabal symbols",
+          "scope": "resource",
+          "type": "boolean"
+        },
+        "haskell.plugin.cabal.willCreateFilesOn": {
+          "default": true,
+          "description": "Enables cabal on file creation",
+          "scope": "resource",
+          "type": "boolean"
+        },
+        "haskell.plugin.cabal.willRenameFilesOn": {
+          "default": true,
+          "description": "Enables cabal on file rename",
           "scope": "resource",
           "type": "boolean"
         },
@@ -629,6 +641,18 @@
         "haskell.plugin.rename.renameOn": {
           "default": true,
           "description": "Enables rename rename",
+          "scope": "resource",
+          "type": "boolean"
+        },
+        "haskell.plugin.rename.willRenameFilesOn": {
+          "default": true,
+          "description": "Enables rename on file rename",
+          "scope": "resource",
+          "type": "boolean"
+        },
+        "haskell.plugin.retrie.globalOn": {
+          "default": true,
+          "description": "Enables retrie plugin",
           "scope": "resource",
           "type": "boolean"
         },
@@ -1435,7 +1459,7 @@
     "@types/which": "^3.0.4",
     "@typescript-eslint/eslint-plugin": "^8.71.1",
     "@typescript-eslint/parser": "^8.71.1",
-    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-cli": "^0.0.16",
     "@vscode/test-electron": "^3.1.0",
     "corepack": "^0.36.0",
     "eslint": "^10.4.0",
