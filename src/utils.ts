@@ -126,29 +126,21 @@ export function comparePVP(l: string, r: string): number {
   const al = l.split('.');
   const ar = r.split('.');
 
-  let eq = 0;
-
   for (let i = 0; i < Math.max(al.length, ar.length); i++) {
-    const el = parseInt(al[i], 10) || undefined;
-    const er = parseInt(ar[i], 10) || undefined;
+    const el = parseInt(al[i], 10);
+    const er = parseInt(ar[i], 10);
 
-    if (el === undefined && er === undefined) {
-      break;
-    } else if (el !== undefined && er === undefined) {
-      eq = 1;
-      break;
-    } else if (el === undefined && er !== undefined) {
-      eq = -1;
-      break;
-    } else if (el !== undefined && er !== undefined && el > er) {
-      eq = 1;
-      break;
-    } else if (el !== undefined && er !== undefined && el < er) {
-      eq = -1;
-      break;
+    if (Number.isNaN(el)) {
+      return Number.isNaN(er) ? 0 : -1;
+    }
+    if (Number.isNaN(er)) {
+      return 1;
+    }
+    if (el !== er) {
+      return el > er ? 1 : -1;
     }
   }
-  return eq;
+  return 0;
 }
 
 /** When making http requests to github.com, use this header otherwise
