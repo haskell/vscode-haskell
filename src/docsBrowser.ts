@@ -18,7 +18,12 @@ import {
   window,
   workspace,
 } from 'vscode';
-import { ProvideCompletionItemsSignature, ProvideHoverSignature } from 'vscode-languageclient';
+import {
+  ProvideCompletionItemsSignature,
+  ProvideHoverSignature,
+  ResolveCompletionItemSignature,
+} from 'vscode-languageclient';
+import { formatCompletionDetail } from './completionDetail';
 
 async function showDocumentation({
   title,
@@ -124,6 +129,9 @@ export function completionLinksMiddlewareHook(
   const res = next(document, position, context, token);
 
   function processCI(ci: CompletionItem): void {
+    if (ci.detail) {
+      ci.detail = formatCompletionDetail(ci.detail);
+    }
     if (ci.documentation) {
       ci.documentation = processLink(ci.documentation);
     }
@@ -134,6 +142,20 @@ export function completionLinksMiddlewareHook(
       r.forEach(processCI);
     } else if (r) {
       r.items.forEach(processCI);
+    }
+    return r;
+  });
+}
+
+export function completionResolveMiddlewareHook(
+  item: CompletionItem,
+  token: CancellationToken,
+  next: ResolveCompletionItemSignature,
+): ProviderResult<CompletionItem> {
+  const res = next(item, token);
+  return Promise.resolve(res).then((r) => {
+    if (r && r.detail) {
+      r.detail = formatCompletionDetail(r.detail);
     }
     return r;
   });

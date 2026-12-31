@@ -264,6 +264,7 @@ async function activateServerForFolder(context: ExtensionContext, uri: Uri, fold
     middleware: {
       provideHover: DocsBrowser.hoverLinksMiddlewareHook,
       provideCompletionItem: DocsBrowser.completionLinksMiddlewareHook,
+      resolveCompletionItem: DocsBrowser.completionResolveMiddlewareHook,
     },
     // Launch the server in the directory of the workspace folder.
     workspaceFolder: folder,
