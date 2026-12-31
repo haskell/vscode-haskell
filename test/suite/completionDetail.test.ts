@@ -27,9 +27,10 @@ nodeModule._load = function (request, parent, isMain) {
   return originalLoad.call(nodeModule, request, parent, isMain);
 };
 
-// Loaded after the vscode stub is installed.
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const DocsBrowser = require('../../src/docsBrowser') as {
+// Loaded after the vscode stub is installed. Restore the loader right away so
+// the extension host keeps using the real vscode module when it activates the
+// extension.
+let DocsBrowser: {
   completionLinksMiddlewareHook: (
     document: unknown,
     position: unknown,
@@ -43,6 +44,12 @@ const DocsBrowser = require('../../src/docsBrowser') as {
     next: () => Promise<CompletionItem>,
   ) => Promise<CompletionItem>;
 };
+try {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  DocsBrowser = require('../../src/docsBrowser');
+} finally {
+  nodeModule._load = originalLoad;
+}
 
 function itemWithDetail(detail: string): CompletionItem {
   return { label: 'EndOfInput', detail };
